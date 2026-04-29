@@ -1,0 +1,35 @@
+[gd_scene format=3 uid="uid://ign3op4kd67u"]
+
+[ext_resource type="PackedScene" path="res://scenes/slime.tscn" id="1_slime_scene"]
+[ext_resource type="PackedScene" uid="uid://b2ei8cuwtiv2w" path="res://scenes/platform_level.tscn" id="2_platform_level"]
+[ext_resource type="Script" uid="uid://b4w680mjxk43y" path="res://scripts/camera_pivot.gd" id="3_camera_pivot"]
+
+[node name="Main" type="Node3D" unique_id=2112888447]
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=742396560]
+transform = Transform3D(0.866025, -0.353553, 0.353553, 0, 0.707107, 0.707107, -0.5, -0.612372, 0.612372, 0, 18, 0)
+shadow_enabled = true
+
+[node name="PlatformLevel" parent="." unique_id=155374919 instance=ExtResource("2_platform_level")]
+
+[node name="Slime" parent="." unique_id=1709788999 instance=ExtResource("1_slime_scene")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.05, 0)
+head_height = 0.18
+body_slip = 28.0
+body_spring = 19.0
+body_damping = 4.2
+trail_from_speed = 0.48
+trail_max = 1.35
+blob_fall_speed_ref = 1.4
+
+[node name="CameraPivot" type="Node3D" parent="." unique_id=962624513]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 7, 15)
+script = ExtResource("3_camera_pivot")
+target_path = NodePath("../Slime")
+offset = Vector3(0, 7, 15)
+look_height = 0.35
+
+[node name="Camera3D" type="Camera3D" parent="CameraPivot" unique_id=617126989]
+current = true
+near = 0.057
+far = 581.26
